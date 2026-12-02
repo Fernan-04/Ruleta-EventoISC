@@ -1,7 +1,7 @@
 # Ruleta de Becas · Final Local ISC UTP
 
 Ruleta para proyectar el sorteo de las **25 becas** de la Final Local de Impact Startup Competition.
-HTML + CSS + JavaScript puro: funciona abriendo `index.html` con doble clic, sin servidor, sin instalar nada y sin internet (con internet carga las fuentes Poppins y JetBrains Mono).
+HTML + CSS + JavaScript puro: funciona abriendo `index.html` con doble clic, sin servidor, sin instalar nada y sin internet (las fuentes Instrument Sans, Rubik y Poppins van en `fuentes/`).
 
 ## Cómo usarla
 
@@ -39,8 +39,9 @@ HTML + CSS + JavaScript puro: funciona abriendo `index.html` con doble clic, sin
 
 ```
 index.html        página
-styles.css        estilos (tokens de color en :root)
+styles.css        estilos (variables de la plataforma ISC UTP en :root)
 app.js            lógica de la ruleta
 data/prizes.js    lista de las 25 becas
 assets/           logos
+fuentes/          tipografías locales (.woff2)
 ```

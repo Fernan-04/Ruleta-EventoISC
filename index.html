@@ -5,13 +5,70 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sorteo de Becas ISC UTP</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎡%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
-<link rel="stylesheet" href="styles.css">
+<script>
+/* Pantalla de carga. Va en <head>, antes de los estilos, para que el tope de 1,2 s cuente
+   desde que se abre la página aunque la red esté lenta. Marca clases en <html>, así sirve
+   aunque la capa aún no exista. Espera a app.js (DOMContentLoaded llega después de él),
+   a las fuentes y a los logos: nunca antes de 400 ms ni después de 1,2 s. No toca el sorteo. */
+(function () {
+  var raiz = document.documentElement, MIN = 400, MAX = 1200, FUNDIDO = 350, hecho = false;
+  var quieto = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var ahora = function () { return window.performance ? performance.now() : 0; };
+  function sacar() {
+    raiz.classList.add('carga-off');
+    var c = document.getElementById('carga');
+    if (c) c.remove(); else document.addEventListener('DOMContentLoaded', function () { var d = document.getElementById('carga'); if (d) d.remove(); });
+  }
+  function quitar() {
+    if (hecho) return;
+    hecho = true;
+    if (quieto) { sacar(); return; }                    // movimiento reducido: sin fundido
+    raiz.classList.add('carga-fuera');
+    setTimeout(sacar, FUNDIDO + 50);
+  }
+  if (quieto) { quitar(); return; }                     // solo se muestra el contenido
+  setTimeout(quitar, Math.max(0, MAX - ahora()));        // tope, pase lo que pase
+  document.addEventListener('DOMContentLoaded', function () {
+    var imgs = Array.prototype.map.call(document.images, function (img) {
+      return img.complete ? null : new Promise(function (ok) { img.onload = img.onerror = ok; });
+    });
+    var fuentes = document.fonts && document.fonts.ready ? document.fonts.ready : null;
+    Promise.all([fuentes].concat(imgs)).then(function () {
+      setTimeout(quitar, Math.max(0, MIN - ahora()));    // mínimo, para que no parpadee
+    }, quitar);
+  });
+})();
+</script>
+<link rel="preload" href="fuentes/poppins-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/instrument-sans-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
+<!-- Pantalla de carga: la retira el script del <head> cuando todo está listo (máx. 1,2 s). -->
+<div class="carga" id="carga" role="status" aria-live="polite">
+  <div class="carga__in">
+    <img class="carga__logo" src="assets/logo-isc-blanco.png" alt="">
+    <svg class="carga__rueda" viewBox="0 0 64 64" aria-hidden="true">
+      <circle cx="32" cy="32" r="29" fill="#2D0170" stroke="#D4A04C" stroke-width="4"/>
+      <g class="carga__giro">
+        <path d="M32 32V5A27 27 0 0 1 51.1 12.9Z" fill="#D4A04C"/>
+        <path d="M32 32L51.1 12.9A27 27 0 0 1 59 32Z" fill="#6219F0"/>
+        <path d="M32 32H59A27 27 0 0 1 51.1 51.1Z" fill="#D4A04C"/>
+        <path d="M32 32L51.1 51.1A27 27 0 0 1 32 59Z" fill="#AA0CF3"/>
+        <path d="M32 32V59A27 27 0 0 1 12.9 51.1Z" fill="#D4A04C"/>
+        <path d="M32 32L12.9 51.1A27 27 0 0 1 5 32Z" fill="#6219F0"/>
+        <path d="M32 32H5A27 27 0 0 1 12.9 12.9Z" fill="#D4A04C"/>
+        <path d="M32 32L12.9 12.9A27 27 0 0 1 32 5Z" fill="#AA0CF3"/>
+      </g>
+      <circle cx="32" cy="32" r="8" fill="#181b31" stroke="#F6E7C8" stroke-width="2.5"/>
+    </svg>
+    <p class="carga__txt">Preparando el sorteo…</p>
+  </div>
+</div>
 <div class="wrap">
+  <nav class="volver-barra" aria-label="Navegación">
+    <a class="volver" href="https://fernan-04.github.io/Plataforma-ISC/">← Volver a la plataforma</a>
+  </nav>
   <section class="stage" id="stage">
     <canvas id="confetti"></canvas>
     <div class="top">
@@ -27,9 +84,9 @@
           <svg viewBox="0 0 66 60">
             <defs>
               <linearGradient id="pinFill" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#fbe6c2"/>
-                <stop offset=".45" stop-color="#e8ac54"/>
-                <stop offset="1" stop-color="#a8681f"/>
+                <stop offset="0" stop-color="#F6E7C8"/>
+                <stop offset=".45" stop-color="#D4A04C"/>
+                <stop offset="1" stop-color="#A8762E"/>
               </linearGradient>
               <linearGradient id="pinShine" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0" stop-color="#fff" stop-opacity=".85"/>
@@ -41,12 +98,12 @@
               </radialGradient>
             </defs>
             <!-- cuerpo: punta a la izquierda, base redondeada a la derecha -->
-            <path d="M3 30 L44 8.5 A22 22 0 0 1 44 51.5 Z" fill="url(#pinFill)" stroke="#5a1ae2" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M3 30 L44 8.5 A22 22 0 0 1 44 51.5 Z" fill="url(#pinFill)" stroke="#2D0170" stroke-width="3" stroke-linejoin="round"/>
             <!-- brillo superior -->
             <path d="M10 27.5 L43 12 A18 18 0 0 1 59 24 Q40 22 10 27.5 Z" fill="url(#pinShine)"/>
             <!-- remache -->
-            <circle cx="46" cy="30" r="10" fill="#fff" stroke="#fff3d9" stroke-width="2"/>
-            <path d="M46 23.2l1.9 4.3 4.6.4-3.5 3 1.1 4.5-4.1-2.4-4.1 2.4 1.1-4.5-3.5-3 4.6-.4z" fill="#f3bd62" stroke="#d9953b" stroke-width=".8" stroke-linejoin="round"/>
+            <circle cx="46" cy="30" r="10" fill="#fff" stroke="#F6E7C8" stroke-width="2"/>
+            <path d="M46 23.2l1.9 4.3 4.6.4-3.5 3 1.1 4.5-4.1-2.4-4.1 2.4 1.1-4.5-3.5-3 4.6-.4z" fill="#D4A04C" stroke="#A8762E" stroke-width=".8" stroke-linejoin="round"/>
           </svg>
         </div>
         <canvas id="wheel" width="1000" height="1000" aria-label="Ruleta de participantes"></canvas>
@@ -94,8 +151,9 @@
   <div class="panels">
     <section class="panel">
       <h3>Participantes <small id="pc"></small></h3>
-      <p>Pega la columna <b>Nombre completo</b> de la hoja de respuestas, un nombre por línea. Los nombres repetidos se cuentan una sola vez y quien ya ganó sale del sorteo.</p>
-      <textarea id="names" spellcheck="false" aria-label="Lista de participantes"></textarea>
+      <p id="namesHelp">Pega la columna <b>Nombre completo</b> de la hoja de respuestas, un nombre por línea. Los nombres repetidos se cuentan una sola vez y quien ya ganó sale del sorteo.</p>
+      <label class="lbl" for="names">Lista de participantes <span>· un nombre por línea</span></label>
+      <textarea id="names" spellcheck="false" aria-describedby="namesHelp"></textarea>
       <div class="row"><span class="ex" id="exnote">Lista de ejemplo: reemplázala por los registrados del QR.</span></div>
       <div class="row">
         <button id="fs">⛶ Pantalla completa</button>
@@ -105,13 +163,13 @@
     </section>
     <section class="panel">
       <h3>Ganadores <small id="wc"></small></h3>
-      <div class="tbl"><table><thead><tr><th>#</th><th>Beca</th><th>Ganador</th></tr></thead><tbody id="tb"></tbody></table></div>
+      <div class="tbl" tabindex="0" role="region" aria-label="Tabla de ganadores"><table><thead><tr><th>#</th><th>Beca</th><th>Ganador</th></tr></thead><tbody id="tb"></tbody></table></div>
       <div class="row"><button id="copy">Copiar ganadores para Excel</button></div>
     </section>
   </div>
 </div>
 
 <script src="data/prizes.js"></script>
-<script src="app.js"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>
