@@ -769,9 +769,12 @@
     toastTimer = setTimeout(() => { t.hidden = true; }, 2600);
   }
 
+  // Solo para el texto copiado: un nombre que empiece por = + - @ (o tabulador / retorno de carro)
+  // lleva un apóstrofo delante, para que Excel lo trate como texto y no como fórmula.
+  const celdaSegura = s => /^[=+\-@\t\r]/.test(s) ? "'" + s : s;
   function winnersTSV() {
     return ['N°\tBeca\tAliado\tTipo\tGanador'].concat(PRIZES.map((p, j) =>
-      `${j + 1}\t${p.b}\t${p.a}\t${p.k === 'full' ? 'Beca completa' : 'Media beca'}\t${state.winners[j] ? state.winners[j].name : ''}`
+      `${j + 1}\t${p.b}\t${p.a}\t${p.k === 'full' ? 'Beca completa' : 'Media beca'}\t${state.winners[j] ? celdaSegura(state.winners[j].name) : ''}`
     )).join('\n');
   }
 
