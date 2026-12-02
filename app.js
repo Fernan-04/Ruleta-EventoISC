@@ -11,7 +11,7 @@
   const $ = id => document.getElementById(id);
   const mod = (x, m) => ((x % m) + m) % m;
   const key = s => s.toLocaleLowerCase('es');
-  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // Línea de tiempo del giro (ms). Total: 450 + 5900 + 850 = 7,2 s.
@@ -420,7 +420,7 @@
     $('tb').innerHTML = PRIZES.map((p, j) => {
       const w = state.winners[j];
       return `<tr class="${j === curIndex ? 'cur' : ''}"><td class="n">${j + 1}</td>` +
-        `<td><span class="tag ${p.k}">${p.k === 'full' ? 'COMPLETA' : 'MEDIA'}</span> ${esc(p.b)}<div class="ally">${esc(p.a)}</div></td>` +
+        `<td><span class="tag ${p.k === 'full' ? 'full' : 'half'}">${p.k === 'full' ? 'COMPLETA' : 'MEDIA'}</span> ${esc(p.b)}<div class="ally">${esc(p.a)}</div></td>` +
         `<td class="w ${w ? '' : 'pend'}">${w ? esc(w.name) : '—'}</td></tr>`;
     }).join('');
     // Desplaza solo la caja de la tabla (scrollIntoView movería toda la página).

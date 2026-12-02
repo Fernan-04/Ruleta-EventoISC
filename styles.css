@@ -401,6 +401,15 @@ textarea[readonly]{ opacity:.65; cursor:not-allowed; }
 .ex{ font-size:var(--texto-chico); color:var(--aviso); }
 .ex::before{ content:"\26A0\FE0E  "; }
 
+/* Aviso de privacidad y «Borrar datos guardados» (privacidad.js) */
+.panel p.privacidad{ font-size:.8125rem; line-height:1.5; color:var(--txt-2); margin-top:calc(var(--esp-2) * -1); }
+.row--discreta{ padding-top:var(--esp-3); border-top:1px solid var(--linea); }
+button.discreto{ font-size:.875rem; color:var(--txt-2); background:transparent; box-shadow:none; }
+button.discreto:hover:not(:disabled){ color:var(--txt); background:var(--color-noche-3); }
+#borrarBox:empty{ display:none; }
+#borrarBox #borrarSi{ color:#fff; background:#B42318; border-color:#F87171; }
+#borrarBox #borrarSi:hover:not(:disabled){ background:#912018; border-color:#FCA5A5; }
+
 /* Confirmación de reinicio (botones creados por app.js) */
 #confirmBox:empty{ display:none; }
 .confirm{

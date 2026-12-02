@@ -41,7 +41,7 @@
 </script>
 <link rel="preload" href="fuentes/poppins-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fuentes/instrument-sans-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=6">
+<link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body>
 <!-- Pantalla de carga: la retira el script del <head> cuando todo está listo (máx. 1,2 s). -->
@@ -224,13 +224,18 @@
       <h3>Participantes <small id="pc"></small></h3>
       <p id="namesHelp">Pega la columna <b>Nombre completo</b> de la hoja de respuestas, un nombre por línea. Los nombres repetidos se cuentan una sola vez y quien ya ganó sale del sorteo.</p>
       <label class="lbl" for="names">Lista de participantes <span>· un nombre por línea</span></label>
-      <textarea id="names" spellcheck="false" aria-describedby="namesHelp"></textarea>
+      <textarea id="names" spellcheck="false" aria-describedby="namesHelp namesPriv"></textarea>
+      <p class="privacidad" id="namesPriv">Los nombres se guardan solo en este navegador. Usa “Borrar datos guardados” al terminar.</p>
       <div class="row"><span class="ex" id="exnote">Lista de ejemplo: reemplázala por los registrados del QR.</span></div>
       <div class="row">
         <button id="fs">⛶ Pantalla completa</button>
         <button id="reset">Reiniciar sorteo</button>
       </div>
       <div id="confirmBox"></div>
+      <div class="row row--discreta">
+        <button id="borrarDatos" class="discreto" type="button" aria-expanded="false" aria-controls="borrarBox">Borrar datos guardados</button>
+      </div>
+      <div id="borrarBox"></div>
     </section>
     <section class="panel">
       <h3>Ganadores <small id="wc"></small></h3>
@@ -240,8 +245,9 @@
   </div>
 </div>
 
-<script src="data/prizes.js"></script>
-<script src="app.js?v=3"></script>
+<script src="data/prizes.js?v=7"></script>
+<script src="app.js?v=7"></script>
 <script src="bienvenida.js?v=6"></script>
+<script src="privacidad.js?v=7"></script>
 </body>
 </html>
