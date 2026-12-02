@@ -142,7 +142,7 @@ button:focus-visible{ box-shadow:var(--anillo-foco); }
 
 /* ---------- Pantalla de carga ----------
    Capa fija encima de todo: la página se arma debajo sin moverse.
-   El script del <head> de index.html la funde y la saca del DOM. Si el script fallara, se oculta sola a los 2,5 s. */
+   carga.js (cargado en el <head>) la funde y la saca del DOM. Si el script fallara, se oculta sola a los 2,5 s. */
 .carga{
   position:fixed; inset:0; z-index:2147483000; display:grid; place-items:center; padding:var(--esp-6);
   background:var(--resplandor), var(--color-noche); color:var(--txt);
@@ -400,6 +400,15 @@ textarea[readonly]{ opacity:.65; cursor:not-allowed; }
 .row{ display:flex; gap:var(--esp-3); flex-wrap:wrap; align-items:center; }
 .ex{ font-size:var(--texto-chico); color:var(--aviso); }
 .ex::before{ content:"\26A0\FE0E  "; }
+
+/* Aviso de privacidad y «Borrar datos guardados» (privacidad.js) */
+.panel p.privacidad{ font-size:.8125rem; line-height:1.5; color:var(--txt-2); margin-top:calc(var(--esp-2) * -1); }
+.row--discreta{ padding-top:var(--esp-3); border-top:1px solid var(--linea); }
+button.discreto{ font-size:.875rem; color:var(--txt-2); background:transparent; box-shadow:none; }
+button.discreto:hover:not(:disabled){ color:var(--txt); background:var(--color-noche-3); }
+#borrarBox:empty{ display:none; }
+#borrarBox #borrarSi{ color:#fff; background:#B42318; border-color:#F87171; }
+#borrarBox #borrarSi:hover:not(:disabled){ background:#912018; border-color:#FCA5A5; }
 
 /* Confirmación de reinicio (botones creados por app.js) */
 #confirmBox:empty{ display:none; }

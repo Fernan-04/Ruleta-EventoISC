@@ -12,13 +12,11 @@ window.PRIZES = [
   ...Array(3).fill({ b:'Bootcamp de Data Architecture (60%)',         a:'Data Science',      k:'half' }),
 ];
 
-// Lista de ejemplo: se reemplaza pegando la columna "Nombre completo" del Google Sheet.
+// Lista de ejemplo con nombres inventados (no son personas reales).
+// Se reemplaza pegando la columna "Nombre completo" del Google Sheet.
 window.SAMPLE_NAMES = [
-  'Ana Lucía Pérez Rojas','Diego Segovia Natividad','Camila Torres Huamán','Luis Alberto Vega Mendoza',
-  'María Fernanda Quispe','Jorge Ramírez Salas','Valeria Chávez Ríos','Renzo Paredes Lima',
-  'Lucía Mendoza Arce','Carlos Ruiz Tapia','Fiorella Cusi Uquiche','Mateo Andrade Ballen',
-  'Sofía Gutiérrez León','Andrés Castillo Arteaga','Daniela Flores Vera','Piero Yauri Esteban',
-  'Ximena Salazar Cribillero','Gabriel Huatay Salcedo','Nicole Núñez Velarde','Sebastián Lajo Timoteo',
-  'Paula Rengifo Soto','Kevin Delgado Caballón','Andrea Girao Pebes','Bruno Atoche Sánchez',
-  'Mariana Contreras Casimiro','Joaquín Ríos López','Alessandra Vargas Cruz','Thiago Morales Pinto'
+  'Prueba 01', 'Prueba 02', 'Prueba 03', 'Prueba 04', 'Prueba 05', 'Prueba 06', 'Prueba 07',
+  'Prueba 08', 'Prueba 09', 'Prueba 10', 'Prueba 11', 'Prueba 12', 'Prueba 13', 'Prueba 14',
+  'Prueba 15', 'Prueba 16', 'Prueba 17', 'Prueba 18', 'Prueba 19', 'Prueba 20', 'Prueba 21',
+  'Prueba 22', 'Prueba 23', 'Prueba 24', 'Prueba 25', 'Prueba 26', 'Prueba 27', 'Prueba 28'
 ];
