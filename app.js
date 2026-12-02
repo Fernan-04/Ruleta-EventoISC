@@ -132,7 +132,7 @@
   const TEXT_OUT = RS - 20;       // el texto termina aquí (deja sitio a la punta de la flecha)
   const TEXT_IN = 140;            // ...y no entra más allá del centro (logo)
   const TEXT_MAX = TEXT_OUT - TEXT_IN;
-  const FS_MIN = 16, FS_MAX = 34;
+  const FS_MIN = 16, FS_MAX = 40;
   const FONT = fs => `600 ${fs}px Poppins, system-ui, sans-serif`;
 
   function segColor(i, n) {

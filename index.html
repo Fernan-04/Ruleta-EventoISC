@@ -7,7 +7,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎡%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="fuentes/poppins-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fuentes/instrument-sans-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=2">
+<link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
 <div class="wrap">
@@ -93,8 +93,9 @@
   <div class="panels">
     <section class="panel">
       <h3>Participantes <small id="pc"></small></h3>
-      <p>Pega la columna <b>Nombre completo</b> de la hoja de respuestas, un nombre por línea. Los nombres repetidos se cuentan una sola vez y quien ya ganó sale del sorteo.</p>
-      <textarea id="names" spellcheck="false" aria-label="Lista de participantes"></textarea>
+      <p id="namesHelp">Pega la columna <b>Nombre completo</b> de la hoja de respuestas, un nombre por línea. Los nombres repetidos se cuentan una sola vez y quien ya ganó sale del sorteo.</p>
+      <label class="lbl" for="names">Lista de participantes <span>· un nombre por línea</span></label>
+      <textarea id="names" spellcheck="false" aria-describedby="namesHelp"></textarea>
       <div class="row"><span class="ex" id="exnote">Lista de ejemplo: reemplázala por los registrados del QR.</span></div>
       <div class="row">
         <button id="fs">⛶ Pantalla completa</button>
@@ -104,13 +105,13 @@
     </section>
     <section class="panel">
       <h3>Ganadores <small id="wc"></small></h3>
-      <div class="tbl"><table><thead><tr><th>#</th><th>Beca</th><th>Ganador</th></tr></thead><tbody id="tb"></tbody></table></div>
+      <div class="tbl" tabindex="0" role="region" aria-label="Tabla de ganadores"><table><thead><tr><th>#</th><th>Beca</th><th>Ganador</th></tr></thead><tbody id="tb"></tbody></table></div>
       <div class="row"><button id="copy">Copiar ganadores para Excel</button></div>
     </section>
   </div>
 </div>
 
 <script src="data/prizes.js"></script>
-<script src="app.js?v=2"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>

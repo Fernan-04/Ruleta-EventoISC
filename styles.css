@@ -24,6 +24,9 @@
   --color-acento-brillante:#AA0CF3;
   --degradado-principal:linear-gradient(90deg, #AA0CF3 0%, #2D0170 100%);
   --degradado-principal-hover:linear-gradient(90deg, #9A08DE 0%, #22005A 100%);
+  /* Botón «Girar» y etiqueta «¡Ganador!»: termina en el primario para no perderse en el fondo */
+  --degradado-boton:linear-gradient(90deg, #AA0CF3 0%, #6219F0 100%);
+  --degradado-boton-hover:linear-gradient(90deg, #BC3AF7 0%, #7433F5 100%);
 
   /* Azul noche */
   --color-noche:#181b31;
@@ -84,7 +87,7 @@ html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; }
 html, body{ margin:0; min-height:100%; }
 body{
   font-family:var(--fuente-texto); font-weight:400; font-size:1rem; line-height:1.6; color:var(--txt);
-  background:var(--resplandor), var(--color-noche); background-attachment:fixed;
+  background:var(--resplandor), var(--color-noche);
   padding:var(--esp-6) var(--esp-4) var(--esp-12); overflow-x:hidden;
   -webkit-font-smoothing:antialiased;
 }
@@ -109,15 +112,17 @@ button:focus-visible{ box-shadow:var(--anillo-foco); }
 
 /* Principal: degradado de la marca (una acción por pantalla) */
 .go{
-  min-height:56px; padding:var(--esp-3) var(--esp-8); border:1px solid transparent; border-radius:var(--radio-pildora);
-  background:var(--degradado-principal); color:#fff;
+  min-height:56px; padding:var(--esp-3) var(--esp-8); border:1px solid rgba(201,168,255,.55); border-radius:var(--radio-pildora);
+  background:var(--degradado-boton); color:#fff;
   font-family:var(--fuente-destacada); font-weight:600; font-size:1.25rem; letter-spacing:.01em;
-  box-shadow:var(--sombra-boton);
+  box-shadow:0 6px 22px rgba(170,12,243,.38);
 }
-.go:hover:not(:disabled){ background:var(--degradado-principal-hover); border-color:transparent; box-shadow:0 10px 28px rgba(98,25,240,.45); transform:translateY(-1px); }
-.go:active:not(:disabled){ transform:translateY(1px); box-shadow:0 3px 10px rgba(98,25,240,.3); }
-.go:focus-visible{ outline-color:#fff; box-shadow:var(--sombra-boton), 0 0 0 6px rgba(201,168,255,.45); }
-/* Girando…: apagado y sin degradado, pero legible */
+/* Hover: más luminoso, borde lila pleno, se eleva */
+.go:hover:not(:disabled){ background:var(--degradado-boton-hover); border-color:var(--lila); box-shadow:0 10px 32px rgba(170,12,243,.55); transform:translateY(-1px); }
+.go:active:not(:disabled){ transform:translateY(1px); box-shadow:0 3px 10px rgba(170,12,243,.3); }
+/* Foco del teclado: contorno blanco + anillo lila */
+.go:focus-visible{ outline:3px solid #fff; outline-offset:3px; box-shadow:0 6px 22px rgba(170,12,243,.38), 0 0 0 7px rgba(201,168,255,.45); }
+/* Deshabilitado (Girando…): sin degradado ni resplandor, borde punteado, texto legible */
 .go:disabled{ background:var(--color-noche-3); color:var(--txt-2); border:1px dashed var(--linea-campo); box-shadow:none; }
 .ghost{ border-radius:var(--radio-pildora); padding:var(--esp-3) var(--esp-6); }
 
@@ -235,7 +240,7 @@ button:focus-visible{ box-shadow:var(--anillo-foco); }
   position:absolute; z-index:2; top:-16px; left:50%; transform:translateX(-50%) scale(.4); opacity:0; pointer-events:none; white-space:nowrap;
   font-family:var(--fuente-destacada); font-weight:600; font-size:var(--texto-chico); letter-spacing:.03em;
   padding:var(--esp-1) var(--esp-4); border-radius:var(--radio-pildora);
-  background:var(--degradado-principal); color:#fff; border:1px solid rgba(255,255,255,.25); box-shadow:var(--sombra-boton);
+  background:var(--degradado-boton); color:#fff; border:1px solid rgba(201,168,255,.55); box-shadow:0 6px 18px rgba(170,12,243,.4);
   transition:transform .45s cubic-bezier(.2,1.5,.4,1), opacity .25s ease;
 }
 .reel-wrap:has(.reel.win:not(.done)) .badge{ opacity:1; transform:translateX(-50%) scale(1); }
@@ -289,76 +294,133 @@ kbd{
 }
 
 /* =========================================================
-   PANTALLA COMPLETA / PROYECTOR: todo cabe, letras grandes
+   PANTALLA COMPLETA / PROYECTOR
+   Lo más importante en el evento: todo cabe sin scroll, la rueda
+   ocupa el máximo alto posible y los textos se leen desde lejos.
    ========================================================= */
 .stage:fullscreen{
-  border-radius:0; border:0; width:100vw; height:100vh; overflow:hidden; justify-content:center;
-  padding:clamp(14px, 2.6vh, 32px) clamp(24px, 3.2vw, 72px);
+  border-radius:0; border:0; box-shadow:none; width:100vw; height:100vh; overflow:hidden; justify-content:center;
+  gap:clamp(var(--esp-2), 1.8vh, var(--esp-6));
+  padding:clamp(12px, 2.2vh, 32px) clamp(24px, 3.2vw, 72px);
 }
-.stage:fullscreen .game{ flex:1 1 auto; min-height:0; }
-.stage:fullscreen .wheelbox{ width:min(calc(100% - 64px), calc(100vh - 170px)); }
-.stage:fullscreen .kind{ font-size:clamp(.875rem, 1vw, 1.25rem); }
-.stage:fullscreen .prize h2{ font-size:clamp(2rem, 3.3vw, 4.25rem); }
-.stage:fullscreen .prize .by{ font-size:clamp(1.125rem, 1.45vw, 1.75rem); color:var(--txt); }
-.stage:fullscreen .prize .count{ font-size:clamp(1rem, 1.1vw, 1.375rem); }
-.stage:fullscreen .reel{ --name-max:clamp(34px, 3.6vw, 72px); }
-.stage:fullscreen .reel .hint{ font-size:clamp(1.125rem, 1.4vw, 1.75rem); }
-.stage:fullscreen .go{ font-size:clamp(1.25rem, 1.4vw, 1.75rem); min-height:clamp(56px, 6vh, 80px); }
-.stage:fullscreen .ghost{ font-size:clamp(1rem, 1.1vw, 1.375rem); }
+.stage:fullscreen .top .isc{ height:clamp(40px, 5vh, 64px); }
+.stage:fullscreen .chip{ height:clamp(44px, 5.4vh, 68px); }
+.stage:fullscreen .chip img{ height:clamp(30px, 3.8vh, 48px); }
+.stage:fullscreen .chip img.ins{ height:clamp(36px, 4.6vh, 58px); }
+.stage:fullscreen .sponsors span{ font-size:clamp(.8125rem, .9vw, 1.125rem); }
+.stage:fullscreen .game{ flex:1 1 auto; min-height:0; gap:clamp(var(--esp-6), 3vw, 80px); grid-template-columns:minmax(0, 1.25fr) minmax(0, 1fr); }
+.stage:fullscreen .wheelbox{ width:min(calc(100% - 72px), calc(100vh - clamp(120px, 15vh, 170px))); }
+.stage:fullscreen .side{ padding-bottom:0; gap:clamp(var(--esp-4), 2.6vh, var(--esp-8)); }
+.stage:fullscreen .kind{ font-size:clamp(.9375rem, 1.05vw, 1.375rem); padding:.5em 1.2em; }
+.stage:fullscreen .prize h2{ font-size:clamp(2.25rem, 3.4vw, 4.5rem); }
+.stage:fullscreen .prize .by{ font-size:clamp(1.25rem, 1.5vw, 2rem); color:var(--txt); }
+.stage:fullscreen .prize .count{ font-size:clamp(1.0625rem, 1.15vw, 1.5rem); }
+.stage:fullscreen .reel{ --name-max:clamp(36px, 3.8vw, 80px); --pad:clamp(16px, 2vh, 28px); border-width:3px; }
+.stage:fullscreen .reel .hint{ font-size:clamp(1.25rem, 1.5vw, 2rem); color:var(--txt); }
+.stage:fullscreen .badge{ font-size:clamp(.9375rem, 1vw, 1.375rem); top:-20px; }
+.stage:fullscreen .go{ font-size:clamp(1.375rem, 1.5vw, 2rem); min-height:clamp(60px, 7vh, 88px); padding-inline:clamp(32px, 2.6vw, 56px); }
+.stage:fullscreen .ghost{ font-size:clamp(1.0625rem, 1.15vw, 1.5rem); min-height:clamp(52px, 6vh, 72px); }
+.stage:fullscreen .mini{ font-size:clamp(.875rem, .85vw, 1.0625rem); }
+.stage:fullscreen .keys{ font-size:clamp(.875rem, .9vw, 1.125rem); }
+.stage:fullscreen .interlude p{ color:var(--txt); }
 .stage::backdrop{ background:var(--color-noche); }
+/* Proyector de baja resolución (1280×720, 1366×768): se oculta lo que no se lee desde lejos */
+@media (max-height:800px){
+  .stage:fullscreen .meta, .stage:fullscreen .keys{ display:none; }
+}
 
 /* =========================================================
-   PANELES (Participantes y Ganadores) · se detallan en la fase 2
+   PANELES (Participantes y Ganadores): tarjetas de la plataforma
    ========================================================= */
-.panels{ display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1.25fr); gap:var(--esp-6); }
+.panels{ display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1.25fr); gap:var(--esp-6); align-items:start; }
 .panel{
   background:var(--tarjeta); border:1px solid var(--linea-2); border-radius:var(--radio-lg); box-shadow:var(--sombra-2);
   padding:var(--esp-6); display:flex; flex-direction:column; gap:var(--esp-4); min-width:0;
 }
 .panel h3{
-  margin:0; font-family:var(--fuente-titulos); font-weight:600; letter-spacing:-.02em; font-size:1.25rem; color:var(--txt-titulo);
+  margin:0; font-family:var(--fuente-titulos); font-weight:600; letter-spacing:-.02em; font-size:1.375rem; line-height:1.2; color:var(--txt-titulo);
   display:flex; justify-content:space-between; align-items:center; gap:var(--esp-3); flex-wrap:wrap;
+  padding-bottom:var(--esp-3); border-bottom:1px solid var(--linea);
 }
-.panel h3 small{ font-family:var(--fuente-texto); font-weight:500; font-variant-numeric:tabular-nums; color:var(--lila); font-size:var(--texto-chico); letter-spacing:0; }
-.panel p{ margin:0; color:var(--txt-2); font-size:var(--texto-chico); line-height:1.6; }
+.panel h3 small{
+  font-family:var(--fuente-texto); font-weight:500; font-variant-numeric:tabular-nums; letter-spacing:0;
+  font-size:var(--texto-chico); color:var(--lila);
+  padding:var(--esp-1) var(--esp-3); border-radius:var(--radio-pildora); background:rgba(201,168,255,.1); border:1px solid rgba(201,168,255,.3);
+}
+.panel h3 small:empty{ display:none; }
+.panel p{ margin:0; color:var(--txt-2); font-size:.9375rem; line-height:1.6; max-width:62ch; }
 .panel p b{ color:var(--txt); font-weight:500; }
+
+/* Campo de participantes */
+.lbl{ font-family:var(--fuente-destacada); font-weight:600; font-size:.9375rem; color:var(--txt-titulo); margin-bottom:calc(var(--esp-2) * -1); }
+.lbl span{ font-family:var(--fuente-texto); font-weight:400; color:var(--txt-2); }
 textarea{
-  width:100%; min-height:210px; resize:vertical; color:var(--txt); background:var(--campo);
-  border:1px solid var(--linea-campo); border-radius:var(--radio-md); padding:var(--esp-3);
-  font-family:var(--fuente-texto); font-size:.9375rem; line-height:1.6;
+  width:100%; min-height:220px; resize:vertical; color:var(--txt); background:var(--campo);
+  border:1px solid var(--linea-campo); border-radius:var(--radio-md); padding:var(--esp-3) var(--esp-4);
+  font-family:var(--fuente-texto); font-size:1rem; line-height:1.65;
+  scrollbar-width:thin; scrollbar-color:var(--linea-campo) transparent;
   transition:border-color var(--t-media), box-shadow var(--t-media);
 }
 textarea:hover{ border-color:var(--txt-2); }
-textarea:focus{ outline:none; border-color:var(--lila); box-shadow:var(--anillo-foco); }
-textarea[readonly]{ opacity:.65; }
+textarea:focus, textarea:focus-visible{ outline:none; border-color:var(--lila); box-shadow:var(--anillo-foco); }
+textarea[readonly]{ opacity:.65; cursor:not-allowed; }
 .row{ display:flex; gap:var(--esp-3); flex-wrap:wrap; align-items:center; }
 .ex{ font-size:var(--texto-chico); color:var(--aviso); }
+.ex::before{ content:"\26A0\FE0E  "; }
 
-.tbl{ overflow:auto; max-height:420px; border-radius:var(--radio-md); border:1px solid var(--linea-2); }
-table{ width:100%; border-collapse:collapse; font-size:var(--texto-chico); }
-th{
-  position:sticky; top:0; z-index:1; background:var(--color-noche-3); text-align:left; padding:var(--esp-3);
-  font-family:var(--fuente-destacada); font-weight:600; font-size:.75rem; letter-spacing:.1em; color:var(--txt);
+/* Confirmación de reinicio (botones creados por app.js) */
+#confirmBox:empty{ display:none; }
+.confirm{
+  background:rgba(248,113,113,.1); border:1px solid rgba(248,113,113,.45); border-radius:var(--radio-md);
+  padding:var(--esp-3) var(--esp-4); display:flex; gap:var(--esp-3); align-items:center; flex-wrap:wrap;
+  font-size:.9375rem; color:#FECACA;
 }
-td{ padding:var(--esp-3); border-top:1px solid var(--linea); vertical-align:top; overflow-wrap:anywhere; }
-td.n{ font-variant-numeric:tabular-nums; color:var(--txt-2); width:44px; white-space:nowrap; overflow-wrap:normal; }
+.confirm #yes{ color:#fff; background:#B42318; border-color:#F87171; }
+.confirm #yes:hover:not(:disabled){ background:#912018; border-color:#FCA5A5; }
+
+/* Tabla de ganadores */
+.tbl{
+  overflow:auto; max-height:440px; border-radius:var(--radio-md); border:1px solid var(--linea-2); background:rgba(20,23,43,.55);
+  scrollbar-width:thin; scrollbar-color:var(--linea-campo) transparent;
+}
+.tbl:focus-visible{ outline:3px solid var(--color-foco); outline-offset:3px; }
+.tbl::-webkit-scrollbar, textarea::-webkit-scrollbar{ width:10px; height:10px; }
+.tbl::-webkit-scrollbar-track, textarea::-webkit-scrollbar-track{ background:transparent; }
+.tbl::-webkit-scrollbar-thumb, textarea::-webkit-scrollbar-thumb{ background:var(--linea-campo); border-radius:999px; border:2px solid transparent; background-clip:padding-box; }
+.tbl::-webkit-scrollbar-thumb:hover, textarea::-webkit-scrollbar-thumb:hover{ background-color:var(--txt-2); }
+table{ width:100%; border-collapse:collapse; font-size:.9375rem; }
+th{
+  position:sticky; top:0; z-index:1; text-align:left; padding:var(--esp-3) var(--esp-4);
+  background:var(--color-noche-3); border-bottom:1px solid var(--linea-campo);
+  font-family:var(--fuente-destacada); font-weight:600; font-size:.75rem; letter-spacing:.1em; text-transform:uppercase; color:var(--txt-titulo);
+}
+td{ padding:var(--esp-3) var(--esp-4); border-top:1px solid var(--linea); vertical-align:top; overflow-wrap:anywhere; line-height:1.5; }
+tbody tr:first-child td{ border-top:0; }
+tbody tr:nth-child(even) td{ background:rgba(255,255,255,.025); }
+tbody tr:hover td{ background:rgba(255,255,255,.05); }
+td.n{ font-variant-numeric:tabular-nums; color:var(--txt-2); width:48px; white-space:nowrap; overflow-wrap:normal; }
 td.w{ font-weight:500; color:var(--txt-titulo); }
 td.w.pend{ color:var(--txt-3); font-weight:400; }
-tr.cur td{ background:rgba(201,168,255,.1); }
-.tag{ font-family:var(--fuente-destacada); font-weight:600; font-size:.6875rem; letter-spacing:.08em; border-radius:var(--radio-pildora); padding:2px var(--esp-2); white-space:nowrap; }
-.tag.full{ background:var(--oro); color:var(--color-noche); }
-.tag.half{ border:1px solid var(--oro); color:var(--oro-claro); }
-.ally{ font-size:.8125rem; color:var(--txt-2); margin-top:2px; }
-.confirm{
-  background:rgba(251,191,36,.1); border:1px solid rgba(251,191,36,.45); border-radius:var(--radio-md);
-  padding:var(--esp-3) var(--esp-4); display:flex; gap:var(--esp-3); align-items:center; flex-wrap:wrap; font-size:var(--texto-chico); color:#FDE68A;
+/* Beca en curso: fondo lila y marca a la izquierda */
+tbody tr.cur td{ background:rgba(201,168,255,.12); }
+tbody tr.cur td:first-child{ box-shadow:inset 3px 0 0 var(--lila); color:var(--lila); font-weight:500; }
+.tag{
+  display:inline-block; vertical-align:1px; margin-right:var(--esp-1);
+  font-family:var(--fuente-destacada); font-weight:600; font-size:.6875rem; letter-spacing:.08em; line-height:1.5;
+  border-radius:var(--radio-pildora); padding:1px var(--esp-2); white-space:nowrap;
 }
+.tag.full{ background:var(--oro); color:var(--color-noche); }
+.tag.half{ background:rgba(212,160,76,.1); border:1px solid var(--oro); color:var(--oro-claro); padding:0 7px; }
+.ally{ font-size:.8125rem; color:var(--txt-2); margin-top:2px; }
 
 /* =========================================================
-   RESPONSIVE
+   RESPONSIVE (360 a 1920 px)
    ========================================================= */
 @media (min-width:1600px){
-  .wheelbox{ width:min(680px, calc(100% - 64px), calc(100svh - 190px)); }
+  .wrap{ max-width:1520px; }
+  .wheelbox{ width:min(700px, calc(100% - 64px), calc(100svh - 190px)); }
+  .prize h2{ font-size:clamp(2.5rem, 3vw, 3.5rem); }
+  .reel{ --name-max:clamp(40px, 3vw, 60px); }
 }
 /* Tablet: rueda arriba, premio y controles debajo */
 @media (max-width:860px){
@@ -391,10 +453,19 @@ tr.cur td{ background:rgba(201,168,255,.1); }
   .actions button{ width:100%; min-height:56px; }
   .go{ font-size:1.125rem; padding:var(--esp-3) var(--esp-4); }
   .panel{ padding:var(--esp-4); }
+  .panel h3{ font-size:1.25rem; }
+  .row button{ flex:1 1 auto; }
+  th, td{ padding:var(--esp-2) var(--esp-3); }
+  td.n{ width:36px; }
+  table{ font-size:.875rem; }
 }
 
-/* ---------- Menos movimiento: el sorteo funciona igual ---------- */
+/* ---------- Menos movimiento: el sorteo funciona igual ----------
+   app.js ya acorta el giro a 0,3 s, deja las luces fijas y no lanza confeti.
+   Aquí se quitan animaciones y transiciones, pero se mantienen los estados finales. */
 @media (prefers-reduced-motion:reduce){
-  *, *::before, *::after{ transition:none !important; animation:none !important; }
+  *, *::before, *::after{ transition:none !important; animation:none !important; scroll-behavior:auto !important; }
   .go:hover:not(:disabled){ transform:none; }
+  .wheelbox.spinning::before{ box-shadow:0 0 40px 10px rgba(212,160,76,.45); }
+  .badge{ transform:translateX(-50%); }
 }
