@@ -41,7 +41,7 @@
 </script>
 <link rel="preload" href="fuentes/poppins-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fuentes/instrument-sans-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
 <!-- Pantalla de carga: la retira el script del <head> cuando todo está listo (máx. 1,2 s). -->
@@ -68,6 +68,7 @@
 <div class="wrap">
   <nav class="volver-barra" aria-label="Navegación">
     <a class="volver" href="https://fernan-04.github.io/Plataforma-ISC/">← Volver a la plataforma</a>
+    <button class="volver volver--bienv" id="verBienvenida" type="button">Ver bienvenida</button>
   </nav>
   <section class="stage" id="stage">
     <canvas id="confetti"></canvas>
@@ -146,6 +147,77 @@
       </div>
     </div>
     <div class="toast" id="toast" hidden></div>
+    <!-- Bienvenida con la mascota (bienvenida.js). No bloquea el sorteo: cualquier control la cierra. -->
+    <div class="bienv" id="bienv" hidden>
+      <div class="bienv__velo"></div>
+      <div class="bienv__escena">
+        <div class="bienv__ave">
+        <svg class="masc" viewBox="0 0 200 310" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="mascCuerpo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8A4BFF"/><stop offset="1" stop-color="#5A12E0"/></linearGradient>
+            <linearGradient id="mascPecho" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EBCB8B"/><stop offset="1" stop-color="#D4A04C"/></linearGradient>
+            <linearGradient id="mascAla" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#AA0CF3"/><stop offset="1" stop-color="#6219F0"/></linearGradient>
+          </defs>
+          <!-- cola larga: tres plumas anchas (detrás de la rama) -->
+          <g class="masc__salta">
+            <path d="M84 172 C70 214 52 256 34 292 C46 304 62 300 70 288 C84 252 96 214 102 180 Z" fill="#AA0CF3"/>
+            <path d="M62 236 L40 292" stroke="#D9A6FF" stroke-width="2" stroke-linecap="round"/>
+            <path d="M94 176 C88 226 86 268 88 304 C96 312 110 312 114 302 C116 266 114 224 110 178 Z" fill="#D4A04C"/>
+            <path d="M100 236 L100 304" stroke="#F6E7C8" stroke-width="2" stroke-linecap="round"/>
+            <path d="M106 174 C118 214 138 252 160 286 C154 300 138 300 130 290 C116 256 108 216 104 178 Z" fill="#C9A8FF"/>
+            <path d="M126 236 L154 288" stroke="#F6E7C8" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+          </g>
+          <!-- rama -->
+          <path d="M10 214 Q100 204 194 214" stroke="#A8762E" stroke-width="9" stroke-linecap="round" fill="none"/>
+          <path d="M152 210 q10 -12 24 -12" stroke="#A8762E" stroke-width="5" stroke-linecap="round" fill="none"/>
+          <ellipse cx="178" cy="196" rx="9" ry="5" fill="#6C9B4A" transform="rotate(-25 178 196)"/>
+          <g class="masc__salta">
+            <!-- ala izquierda (detrás del cuerpo) -->
+            <g class="masc__ala masc__ala--izq">
+              <path d="M82 112 C50 116 38 146 48 176 C54 190 68 190 74 178 C84 158 88 132 82 112 Z" fill="url(#mascAla)"/>
+              <path d="M60 150 q-8 14 -6 30 M70 158 q-6 12 -2 26" stroke="#C9A8FF" stroke-width="3" stroke-linecap="round" fill="none"/>
+              <path d="M52 168 q-4 8 0 16 M64 178 q-4 6 0 12" stroke="#D4A04C" stroke-width="4" stroke-linecap="round" fill="none"/>
+            </g>
+            <!-- cuerpo y pecho dorado -->
+            <path d="M100 74 C140 74 150 120 140 160 C134 186 116 196 100 196 C84 196 66 186 62 160 C54 120 62 74 100 74 Z" fill="url(#mascCuerpo)"/>
+            <path d="M100 112 C122 112 128 140 124 162 C120 182 108 188 100 188 C90 188 80 182 77 164 C73 140 80 112 100 112 Z" fill="url(#mascPecho)"/>
+            <path d="M88 140 q12 6 24 0 M86 156 q14 7 28 0 M90 172 q10 5 20 0" stroke="#A8762E" stroke-width="2" stroke-linecap="round" fill="none" opacity=".45"/>
+            <!-- patas -->
+            <path d="M88 194 v12 M84 208 q4 -4 8 0 M106 194 v12 M102 208 q4 -4 8 0" stroke="#D4A04C" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <!-- ala derecha (aletea) -->
+            <g class="masc__ala masc__ala--der">
+              <path d="M118 112 C150 116 162 146 152 176 C146 190 132 190 126 178 C116 158 112 132 118 112 Z" fill="url(#mascAla)"/>
+              <path d="M140 150 q8 14 6 30 M130 158 q6 12 2 26" stroke="#C9A8FF" stroke-width="3" stroke-linecap="round" fill="none"/>
+              <path d="M148 168 q4 8 0 16 M136 178 q4 6 0 12" stroke="#D4A04C" stroke-width="4" stroke-linecap="round" fill="none"/>
+            </g>
+            <!-- cabeza, copete y cara -->
+            <circle cx="104" cy="70" r="40" fill="url(#mascCuerpo)"/>
+            <path d="M90 34 q-6 -18 6 -26 q-2 14 8 22 Z" fill="#AA0CF3"/>
+            <path d="M102 32 q2 -20 18 -22 q-8 12 -6 24 Z" fill="#D4A04C"/>
+            <ellipse cx="114" cy="68" rx="20" ry="17" fill="#F6E7C8"/>
+            <path d="M100 62 q4 2 8 0 M100 70 q4 2 8 0 M102 78 q4 2 8 0" stroke="#C9A8FF" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+            <circle cx="114" cy="66" r="8" fill="#181b31"/>
+            <circle cx="117" cy="63" r="2.8" fill="#fff"/>
+            <ellipse class="masc__parpado" cx="114" cy="66" rx="9" ry="9" fill="#7B3BFF"/>
+            <ellipse cx="124" cy="82" rx="5" ry="3" fill="#AA0CF3" opacity=".35"/>
+            <!-- pico -->
+            <path d="M130 66 C150 62 160 78 152 96 C150 88 144 84 134 84 Z" fill="#F0D59C" stroke="#A8762E" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M134 84 C142 84 148 88 148 94 C144 98 136 96 132 90 Z" fill="#2D0170"/>
+          </g>
+        </svg>
+        </div>
+        <div class="bienv__globo" role="status" aria-live="polite">
+          <p class="bienv__txt">
+            <span class="bienv__molde" aria-hidden="true"><b>¡Bienvenidos a la ruleta de becas!</b> Les deseamos mucha suerte… ¡y que seas tú el ganador!</span>
+            <span class="bienv__tecleo" aria-hidden="true"><b></b><span></span><i class="bienv__cursor"></i></span>
+            <span class="solo-lector" id="bienvLector"></span>
+          </p>
+          <button class="bienv__saltar" id="bienvSaltar" type="button"><span>Saltar</span> <kbd>Esc</kbd></button>
+        </div>
+      </div>
+    </div>
+    <!-- Festejo breve de la mascota cuando sale un ganador -->
+    <div class="festejo" id="festejo" aria-hidden="true" hidden></div>
   </section>
 
   <div class="panels">
@@ -171,5 +243,6 @@
 
 <script src="data/prizes.js"></script>
 <script src="app.js?v=3"></script>
+<script src="bienvenida.js?v=5"></script>
 </body>
 </html>

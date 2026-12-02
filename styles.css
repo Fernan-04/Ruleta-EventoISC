@@ -447,6 +447,107 @@ tbody tr.cur td:first-child{ box-shadow:inset 3px 0 0 var(--lila); color:var(--l
 .ally{ font-size:.8125rem; color:var(--txt-2); margin-top:2px; }
 
 /* =========================================================
+   BIENVENIDA CON LA MASCOTA (guacamayo) · bienvenida.js
+   Va dentro del escenario para verse también en pantalla completa.
+   No bloquea el sorteo: solo el globo recibe clics; el resto deja pasar.
+   ========================================================= */
+.solo-lector{ position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
+.volver-barra{ gap:var(--esp-2); flex-wrap:wrap; }
+.volver--bienv{ cursor:pointer; }
+
+.bienv{ position:fixed; inset:0; z-index:9; display:grid; place-items:center; padding:var(--esp-6); pointer-events:none; }
+.bienv[hidden]{ display:none; }
+.bienv__velo{ position:absolute; inset:0; background:radial-gradient(ellipse 70% 60% at 50% 55%, rgba(24,27,49,.55), rgba(24,27,49,.82)); animation:bienvVelo .4s ease both; }
+.bienv__escena{ position:relative; display:flex; align-items:center; gap:clamp(var(--esp-4), 2.4vw, var(--esp-8)); max-width:min(900px, 100%); }
+.bienv__ave{ flex:none; width:clamp(150px, 17vw, 250px); animation:bienvAve .6s cubic-bezier(.2,1.3,.4,1) both; }
+.masc{ display:block; width:100%; height:auto; overflow:visible; filter:drop-shadow(0 14px 22px rgba(0,0,0,.45)); }
+
+/* Globo: tarjeta azul noche con borde lila */
+.bienv__globo{
+  position:relative; pointer-events:auto; display:flex; flex-direction:column; align-items:flex-start; gap:var(--esp-4);
+  max-width:440px; padding:var(--esp-6); border-radius:var(--radio-xl); border:1.5px solid var(--lila);
+  background:var(--tarjeta); box-shadow:var(--sombra-3), 0 0 48px rgba(170,12,243,.25);
+  animation:bienvGlobo .45s cubic-bezier(.2,1.2,.4,1) .25s both;
+}
+.bienv__globo::before{
+  content:""; position:absolute; left:-11px; top:50%; width:20px; height:20px; margin-top:-10px; transform:rotate(45deg);
+  background:#22234a; border-left:1.5px solid var(--lila); border-bottom:1.5px solid var(--lila);
+}
+.bienv__txt{ margin:0; display:grid; font-size:clamp(1.0625rem, 1.5vw, 1.375rem); line-height:1.5; color:var(--txt); }
+.bienv__txt b{ font-family:var(--fuente-titulos); font-weight:600; letter-spacing:-.01em; color:#fff; }
+/* El molde invisible reserva el tamaño final: el globo no cambia de tamaño mientras se escribe */
+.bienv__molde, .bienv__tecleo{ grid-area:1 / 1; }
+.bienv__molde{ visibility:hidden; }
+.bienv__cursor{ display:inline-block; width:2px; height:1.05em; margin-left:2px; vertical-align:-.15em; background:var(--lila); animation:bienvCursor .8s steps(1) infinite; }
+.bienv--escrito .bienv__cursor, .bienv--quieta .bienv__cursor{ display:none; }
+.bienv__saltar{ align-self:flex-end; min-height:var(--tactil); padding:var(--esp-2) var(--esp-4); border-radius:var(--radio-pildora); font-size:.9375rem; }
+.bienv__saltar kbd{ margin:0 0 0 var(--esp-1); }
+
+/* Movimiento del guacamayo: rebote, aleteo y parpadeo */
+.masc__salta{ animation:mascRebote 1.6s ease-in-out infinite; }
+.masc__ala--der{ transform-origin:118px 116px; animation:mascAleteo .9s ease-in-out infinite; }
+.masc__ala--izq{ transform-origin:82px 116px; animation:mascAleteoIzq .9s ease-in-out infinite; }
+.masc__parpado{ transform-origin:114px 66px; transform:scaleY(0); animation:mascParpadeo 4s infinite; }
+@keyframes mascRebote{ 0%, 100%{ transform:translateY(0); } 50%{ transform:translateY(-6px); } }
+@keyframes mascAleteo{ 0%, 100%{ transform:rotate(0); } 50%{ transform:rotate(-16deg); } }
+@keyframes mascAleteoIzq{ 0%, 100%{ transform:rotate(0); } 50%{ transform:rotate(8deg); } }
+@keyframes mascParpadeo{ 0%, 92%, 100%{ transform:scaleY(0); } 95%{ transform:scaleY(1); } }
+@keyframes bienvVelo{ from{ opacity:0; } }
+@keyframes bienvAve{ from{ opacity:0; transform:translateY(40px) scale(.7); } }
+@keyframes bienvGlobo{ from{ opacity:0; transform:translateX(-16px) scale(.92); } }
+@keyframes bienvCursor{ 50%{ opacity:0; } }
+
+/* Despedida: el guacamayo levanta vuelo y todo se funde */
+.bienv--sale{ animation:bienvSale .4s ease forwards; }
+.bienv--sale .bienv__ave{ animation:bienvVuela .4s ease-in forwards; }
+@keyframes bienvSale{ to{ opacity:0; } }
+@keyframes bienvVuela{ to{ opacity:0; transform:translate(-24px, -48px) rotate(-8deg) scale(.9); } }
+
+/* ---------- Festejo cuando sale un ganador (discreto, en la esquina) ---------- */
+.festejo{ position:absolute; z-index:8; right:clamp(8px, 2vw, 32px); bottom:clamp(8px, 2vh, 24px); width:clamp(64px, 6.5vw, 110px); pointer-events:none; }
+.festejo[hidden]{ display:none; }
+.festejo .masc{ filter:drop-shadow(0 8px 14px rgba(0,0,0,.5)); }
+.festejo .masc__salta{ animation:none; }
+.festejo--va{ animation:festejoEntra 2.6s ease both; }
+.festejo--va .masc{ animation:festejoSalto .55s cubic-bezier(.3,1.6,.5,1) .15s 3 both; }
+.festejo--va .masc__ala--der{ animation:festejoAlaDer .55s ease-in-out .15s 3 both; }
+.festejo--va .masc__ala--izq{ animation:festejoAlaIzq .55s ease-in-out .15s 3 both; }
+@keyframes festejoEntra{ 0%{ opacity:0; transform:translateY(16px); } 10%, 85%{ opacity:1; transform:none; } 100%{ opacity:0; transform:translateY(8px); } }
+@keyframes festejoSalto{ 0%, 100%{ transform:translateY(0); } 45%{ transform:translateY(-26%); } }
+@keyframes festejoAlaDer{ 0%, 100%{ transform:rotate(-30deg); } 50%{ transform:rotate(-70deg); } }
+@keyframes festejoAlaIzq{ 0%, 100%{ transform:rotate(30deg); } 50%{ transform:rotate(70deg); } }
+.festejo .papel{
+  position:absolute; left:50%; top:30%; width:7px; height:10px; border-radius:2px; opacity:0;
+  animation:festejoPapel 1.3s cubic-bezier(.15,.7,.4,1) .2s both;
+}
+@keyframes festejoPapel{
+  0%{ opacity:1; transform:translate(-50%, 0) rotate(0); }
+  70%{ opacity:1; }
+  100%{ opacity:0; transform:translate(calc(-50% + var(--x)), calc(var(--y) + 40px)) rotate(var(--r)); }
+}
+
+/* Pantalla completa / proyector: mascota y globo grandes */
+.stage:fullscreen .bienv__ave{ width:clamp(200px, 21vw, 380px); }
+.stage:fullscreen .bienv__globo{ max-width:min(620px, 48vw); padding:clamp(24px, 2.4vw, 44px); }
+.stage:fullscreen .bienv__txt{ font-size:clamp(1.375rem, 1.9vw, 2.375rem); }
+.stage:fullscreen .bienv__saltar{ font-size:clamp(1rem, 1vw, 1.375rem); }
+.stage:fullscreen .festejo{ width:clamp(90px, 7.5vw, 150px); }
+
+/* Celular: mascota arriba, globo debajo con la punta hacia arriba */
+@media (max-width:600px){
+  .bienv{ padding:var(--esp-4); }
+  .bienv__escena{ flex-direction:column; gap:var(--esp-4); }
+  .bienv__ave{ width:clamp(110px, 34vw, 150px); }
+  .bienv__globo{ padding:var(--esp-4) var(--esp-4) var(--esp-3); max-width:100%; }
+  .bienv__globo::before{ left:50%; top:-11px; margin:0 0 0 -10px; border-left:1.5px solid var(--lila); border-bottom:0; border-top:1.5px solid var(--lila); }
+  .bienv__txt{ font-size:1.0625rem; }
+  .festejo{ width:56px; }
+}
+@media (max-width:400px){
+  .volver{ font-size:.875rem; padding:var(--esp-2) var(--esp-3); }
+}
+
+/* =========================================================
    RESPONSIVE (360 a 1920 px)
    ========================================================= */
 @media (min-width:1600px){
@@ -502,5 +603,8 @@ tbody tr.cur td:first-child{ box-shadow:inset 3px 0 0 var(--lila); color:var(--l
   .wheelbox.spinning::before{ box-shadow:0 0 40px 10px rgba(212,160,76,.45); }
   .badge{ transform:translateX(-50%); }
   .carga{ display:none; }
+  /* Bienvenida estática y festejo quieto, con las alas abiertas */
+  .festejo .masc__ala--der{ transform:rotate(-50deg); }
+  .festejo .masc__ala--izq{ transform:rotate(50deg); }
   @view-transition{ navigation:none; }
 }
