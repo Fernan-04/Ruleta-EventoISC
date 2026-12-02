@@ -1,6 +1,7 @@
 /* Bienvenida con la mascota (guacamayo) y su festejo cuando sale un ganador.
    Solo diseño y animación: no llama a nada de app.js ni cambia el sorteo.
-   - Aparece al retirarse la pantalla de carga, una vez por sesión (sessionStorage).
+   - Aparece cada vez que se carga la página, al retirarse la pantalla de carga
+     (también al volver con atrás/adelante desde la caché del navegador). No guarda nada.
    - Dura unos 5 s; se cierra con «Saltar», Escape o al usar cualquier control de la ruleta
      (el clic o la tecla siguen su curso normal: «Girar» gira igual).
    - Con prefers-reduced-motion: mensaje estático con botón «Cerrar», sin animaciones. */
@@ -13,7 +14,6 @@
   var tecleoS = capa.querySelector('.bienv__tecleo > span');
   var TXT_B = '¡Bienvenidos a la ruleta de becas!';
   var TXT_S = ' Les deseamos mucha suerte… ¡y que seas tú el ganador!';
-  var CLAVE = 'iscSorteo_bienvenidaVista';
   var DURACION = 5200, PASO = 34, SALIDA = 400;
   var quieto = function () { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; };
   var abierta = false, timers = [];
@@ -45,7 +45,6 @@
     tecleoS.textContent = q ? TXT_S : '';
     capa.hidden = false;
     lector.textContent = TXT_B + TXT_S;          // texto real para lectores de pantalla
-    try { sessionStorage.setItem(CLAVE, '1'); } catch (e) { /* sin storage: se muestra igual */ }
     if (q) return;                               // estática: se queda hasta que la cierren
     despues(teclear, 650);
     despues(cerrar, DURACION);
@@ -62,12 +61,11 @@
   }
 
   saltar.addEventListener('click', cerrar);
-  $('verBienvenida').addEventListener('click', function (e) { e.stopPropagation(); mostrar(); });
 
   // Nunca bloquea el sorteo: cualquier control o tecla la cierra y el evento sigue su curso.
   document.addEventListener('pointerdown', function (e) {
     if (!abierta) return;
-    if (e.target.closest('.bienv__globo') || e.target.closest('#verBienvenida')) return;
+    if (e.target.closest('.bienv__globo')) return;
     cerrar();
   }, true);
   document.addEventListener('keydown', function (e) {
@@ -78,18 +76,22 @@
     cerrar();
   }, true);
 
-  // Aparece cuando se retira la pantalla de carga (clase carga-off en <html>), una vez por sesión.
-  var vista = false;
-  try { vista = sessionStorage.getItem(CLAVE) === '1'; } catch (e) { /* nada */ }
-  if (!vista) {
-    var raiz = document.documentElement;
-    var lista = function () { return raiz.classList.contains('carga-off') || !$('carga'); };
-    if (lista()) mostrar();
-    else {
-      var mo = new MutationObserver(function () { if (lista()) { mo.disconnect(); mostrar(); } });
-      mo.observe(raiz, { attributes: true, attributeFilter: ['class'] });
-    }
+  // Aparece en cada carga, cuando se retira la pantalla de carga (clase carga-off en <html>).
+  var raiz = document.documentElement;
+  var lista = function () { return raiz.classList.contains('carga-off') || !$('carga'); };
+  if (lista()) mostrar();
+  else {
+    var mo = new MutationObserver(function () { if (lista()) { mo.disconnect(); mostrar(); } });
+    mo.observe(raiz, { attributes: true, attributeFilter: ['class'] });
   }
+
+  // Atrás/adelante desde la caché del navegador (bfcache): la página no se vuelve a cargar,
+  // así que se reinicia la bienvenida al salir y se muestra de nuevo al volver.
+  window.addEventListener('pagehide', function () {
+    abierta = false; limpiar(); lector.textContent = '';
+    capa.hidden = true; capa.classList.remove('bienv--sale', 'bienv--escrito');
+  });
+  window.addEventListener('pageshow', function (e) { if (e.persisted) mostrar(); });
 
   /* ---------- Festejo: mini guacamayo con las alas abiertas y confeti pequeño ---------- */
   var festejo = $('festejo'), reel = $('reel');

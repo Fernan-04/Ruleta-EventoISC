@@ -452,8 +452,6 @@ tbody tr.cur td:first-child{ box-shadow:inset 3px 0 0 var(--lila); color:var(--l
    No bloquea el sorteo: solo el globo recibe clics; el resto deja pasar.
    ========================================================= */
 .solo-lector{ position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
-.volver-barra{ gap:var(--esp-2); flex-wrap:wrap; }
-.volver--bienv{ cursor:pointer; }
 
 .bienv{ position:fixed; inset:0; z-index:9; display:grid; place-items:center; padding:var(--esp-6); pointer-events:none; }
 .bienv[hidden]{ display:none; }
@@ -542,9 +540,6 @@ tbody tr.cur td:first-child{ box-shadow:inset 3px 0 0 var(--lila); color:var(--l
   .bienv__globo::before{ left:50%; top:-11px; margin:0 0 0 -10px; border-left:1.5px solid var(--lila); border-bottom:0; border-top:1.5px solid var(--lila); }
   .bienv__txt{ font-size:1.0625rem; }
   .festejo{ width:56px; }
-}
-@media (max-width:400px){
-  .volver{ font-size:.875rem; padding:var(--esp-2) var(--esp-3); }
 }
 
 /* =========================================================
