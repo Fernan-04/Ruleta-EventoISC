@@ -5,9 +5,9 @@
   const PRIZES = window.PRIZES;
   const SAMPLE = window.SAMPLE_NAMES.join('\n');
   const TAU = 2 * Math.PI;
-  // Paleta alegre dentro de la identidad: morados vivos alternados con dorados/crema.
-  const SEG = ['#5a1ae2', '#f3bd62', '#8b5cff', '#f6d9a8', '#6c2bf0', '#ffcf7a'];
-  const LIGHT = ['#f3bd62', '#f6d9a8', '#ffcf7a'];
+  // Paleta de la plataforma ISC UTP: violetas de marca alternados con un dorado cálido y sobrio.
+  const SEG = ['#6219F0', '#D4A04C', '#2D0170', '#EBCB8B', '#AA0CF3', '#DDB062'];
+  const LIGHT = ['#D4A04C', '#EBCB8B', '#DDB062', '#C9A8FF'];
   const $ = id => document.getElementById(id);
   const mod = (x, m) => ((x % m) + m) % m;
   const key = s => s.toLocaleLowerCase('es');
@@ -133,11 +133,11 @@
   const TEXT_IN = 140;            // ...y no entra más allá del centro (logo)
   const TEXT_MAX = TEXT_OUT - TEXT_IN;
   const FS_MIN = 16, FS_MAX = 34;
-  const FONT = fs => `700 ${fs}px Poppins, system-ui, sans-serif`;
+  const FONT = fs => `600 ${fs}px Poppins, system-ui, sans-serif`;
 
   function segColor(i, n) {
     // Si n % 6 === 1, el último segmento tendría el mismo color que el primero: lo cambiamos.
-    return (n % SEG.length === 1 && i === n - 1 && n > 1) ? '#c4387a' : SEG[i % SEG.length];
+    return (n % SEG.length === 1 && i === n - 1 && n > 1) ? '#C9A8FF' : SEG[i % SEG.length];
   }
 
   function segPath(s0, a) { wx.beginPath(); wx.moveTo(C, C); wx.arc(C, C, RS, s0, s0 + a); wx.closePath(); }
@@ -149,16 +149,16 @@
     const c = offscreen(1000), x = c.getContext('2d');
     x.beginPath(); x.arc(C, C, R_OUT, 0, TAU); x.arc(C, C, RS, 0, TAU, true);
     const g = x.createLinearGradient(0, C - R_OUT, 0, C + R_OUT);   // dorado cálido, sin brillos "de metal"
-    g.addColorStop(0, '#ffe3a8'); g.addColorStop(.45, '#f3bd62'); g.addColorStop(1, '#d9953b');
+    g.addColorStop(0, '#F0D59C'); g.addColorStop(.45, '#D4A04C'); g.addColorStop(1, '#A8762E');
     x.fillStyle = g; x.fill('evenodd');
     // bordes redondeados y amables: blanco cremoso por dentro y por fuera
-    x.lineWidth = 6; x.strokeStyle = '#fff3d9';
+    x.lineWidth = 6; x.strokeStyle = '#F6E7C8';
     x.beginPath(); x.arc(C, C, RS + 3, 0, TAU); x.stroke();
     x.lineWidth = 4; x.strokeStyle = 'rgba(255,255,255,.55)';
     x.beginPath(); x.arc(C, C, R_OUT - 3, 0, TAU); x.stroke();
     // sombra muy suave hacia los segmentos
     const s = x.createRadialGradient(C, C, RS - 22, C, C, RS);
-    s.addColorStop(0, 'rgba(0,0,0,0)'); s.addColorStop(1, 'rgba(30,10,80,.22)');
+    s.addColorStop(0, 'rgba(0,0,0,0)'); s.addColorStop(1, 'rgba(24,27,49,.28)');
     x.beginPath(); x.arc(C, C, RS, 0, TAU); x.fillStyle = s; x.fill();
     return c;
   })();
@@ -166,12 +166,12 @@
   // Foquitos del marco (encendido / apagado), como en una ruleta de feria.
   function bulb(on) {
     const c = offscreen(64), x = c.getContext('2d');
-    if (on) { x.shadowColor = 'rgba(255,236,170,.95)'; x.shadowBlur = 16; }
+    if (on) { x.shadowColor = 'rgba(245,222,170,.95)'; x.shadowBlur = 16; }
     const g = x.createRadialGradient(28, 27, 2, 32, 32, 13);
-    if (on) { g.addColorStop(0, '#ffffff'); g.addColorStop(.5, '#fff6cf'); g.addColorStop(1, '#ffd36b'); }
-    else { g.addColorStop(0, '#fff3d9'); g.addColorStop(1, '#e3a64f'); }
+    if (on) { g.addColorStop(0, '#ffffff'); g.addColorStop(.5, '#FFF3D6'); g.addColorStop(1, '#EBCB8B'); }
+    else { g.addColorStop(0, '#F6E7C8'); g.addColorStop(1, '#B8873A'); }
     x.beginPath(); x.arc(32, 32, 12, 0, TAU); x.fillStyle = g; x.fill();
-    x.shadowBlur = 0; x.lineWidth = 2; x.strokeStyle = on ? 'rgba(255,255,255,.9)' : 'rgba(180,110,30,.6)'; x.stroke();
+    x.shadowBlur = 0; x.lineWidth = 2; x.strokeStyle = on ? 'rgba(255,255,255,.9)' : 'rgba(140,95,35,.6)'; x.stroke();
     return c;
   }
   const BULB_ON = bulb(true), BULB_OFF = bulb(false);
@@ -189,7 +189,7 @@
   // Puntito blanco tipo caramelo en cada división (gira con la ruleta; la flecha "choca" con ellos).
   const pegSprite = (() => {
     const c = offscreen(48), x = c.getContext('2d');
-    x.shadowColor = 'rgba(40,10,90,.45)'; x.shadowBlur = 4; x.shadowOffsetY = 2;
+    x.shadowColor = 'rgba(24,27,49,.45)'; x.shadowBlur = 4; x.shadowOffsetY = 2;
     const g = x.createRadialGradient(20, 19, 1, 24, 24, 11);
     g.addColorStop(0, '#ffffff'); g.addColorStop(1, '#efe6ff');
     x.beginPath(); x.arc(24, 24, 10, 0, TAU); x.fillStyle = g; x.fill();
@@ -201,7 +201,7 @@
   const depth = wx.createRadialGradient(C, C, 60, C, C, RS);
   depth.addColorStop(0, 'rgba(255,255,255,.22)');
   depth.addColorStop(.6, 'rgba(255,255,255,0)');
-  depth.addColorStop(1, 'rgba(30,10,80,.12)');
+  depth.addColorStop(1, 'rgba(24,27,49,.14)');
 
   /* --- Etiquetas: nombre + primer apellido, se achica, 2 líneas y recién entonces "…" --- */
   const PARTICLES = new Set(['de', 'del', 'la', 'las', 'los', 'y', 'da', 'das', 'do', 'dos', 'van', 'von', 'san', 'mc']);
@@ -279,7 +279,7 @@
     const n = list.length;
     wx.clearRect(0, 0, 1000, 1000);
     if (!n) {
-      wx.fillStyle = '#7c4dff';
+      wx.fillStyle = '#6219F0';
       wx.beginPath(); wx.arc(C, C, RS, 0, TAU); wx.fill();
       drawFrame();
       return;
@@ -290,7 +290,7 @@
     for (let i = 0; i < n; i++) {
       segPath(rot + i * a, a);
       wx.fillStyle = segColor(i, n); wx.fill();
-      if (hi >= 0 && i !== hi) { wx.fillStyle = 'rgba(40,15,110,.28)'; wx.fill(); }   // atenuar suave al resto
+      if (hi >= 0 && i !== hi) { wx.fillStyle = 'rgba(24,27,49,.34)'; wx.fill(); }   // atenuar suave al resto
     }
     wx.beginPath(); wx.arc(C, C, RS, 0, TAU); wx.fillStyle = depth; wx.fill();   // relieve
     if (hi >= 0) {
@@ -312,8 +312,8 @@
       const col = segColor(i, n), lab = wheelLabel(list[i], n), light = LIGHT.includes(col);
       wx.save();
       wx.translate(C, C); wx.rotate(rot + i * a + a / 2);
-      wx.fillStyle = light ? '#2a0f7a' : '#ffffff';
-      if (!light) { wx.shadowColor = 'rgba(30,10,80,.35)'; wx.shadowBlur = 4; wx.shadowOffsetY = 1; }
+      wx.fillStyle = light ? '#181b31' : '#ffffff';
+      if (!light) { wx.shadowColor = 'rgba(24,27,49,.4)'; wx.shadowBlur = 4; wx.shadowOffsetY = 1; }
       if (hi >= 0 && i !== hi) wx.globalAlpha = 0.7;
       wx.font = FONT(lab.fs);
       if (lab.lines.length === 1) wx.fillText(lab.lines[0], TEXT_OUT, 0);
@@ -325,9 +325,9 @@
       wx.save();
       wx.beginPath(); wx.arc(C, C, RS, 0, TAU); wx.clip();
       segPath(rot + hi * a, a);
-      wx.shadowColor = 'rgba(255,214,120,.95)';
+      wx.shadowColor = 'rgba(235,203,139,.95)';
       wx.shadowBlur = 20 + 40 * glow;
-      wx.strokeStyle = '#fff3d9'; wx.lineWidth = 9; wx.lineJoin = 'round';
+      wx.strokeStyle = '#F6E7C8'; wx.lineWidth = 9; wx.lineJoin = 'round';
       wx.stroke();
       wx.restore();
     }
@@ -457,7 +457,7 @@
     return { w: Math.floor(w * 0.96), h: Math.floor(h) };   // 4 % de margen por diferencias de render
   }
   function linesNeeded(words, maxW, fs) {
-    measureCtx.font = `800 ${fs}px Poppins, system-ui, sans-serif`;
+    measureCtx.font = `600 ${fs}px "Instrument Sans", system-ui, sans-serif`;
     const sp = -0.01 * fs;                                   // letter-spacing: -.01em
     const width = s => measureCtx.measureText(s).width + sp * s.length;
     let lines = 1, cur = '';
@@ -713,7 +713,7 @@
     const W = s.clientWidth, H = s.clientHeight;
     c.width = W * dpr; c.height = H * dpr;
     x.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const cols = ['#e8ac54', '#f6d9a8', '#ffffff', '#7c4dff', '#ff2d78'];
+    const cols = ['#D4A04C', '#EBCB8B', '#ffffff', '#AA0CF3', '#C9A8FF'];
     const run = ++confettiRun;
     const P = [];
     const sp = Math.sqrt(0.64 * H) * 1.2;

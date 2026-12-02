@@ -5,10 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sorteo de Becas ISC UTP</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎡%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
-<link rel="stylesheet" href="styles.css">
+<link rel="preload" href="fuentes/poppins-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/instrument-sans-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
 <div class="wrap">
@@ -27,9 +26,9 @@
           <svg viewBox="0 0 66 60">
             <defs>
               <linearGradient id="pinFill" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#fbe6c2"/>
-                <stop offset=".45" stop-color="#e8ac54"/>
-                <stop offset="1" stop-color="#a8681f"/>
+                <stop offset="0" stop-color="#F6E7C8"/>
+                <stop offset=".45" stop-color="#D4A04C"/>
+                <stop offset="1" stop-color="#A8762E"/>
               </linearGradient>
               <linearGradient id="pinShine" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0" stop-color="#fff" stop-opacity=".85"/>
@@ -41,12 +40,12 @@
               </radialGradient>
             </defs>
             <!-- cuerpo: punta a la izquierda, base redondeada a la derecha -->
-            <path d="M3 30 L44 8.5 A22 22 0 0 1 44 51.5 Z" fill="url(#pinFill)" stroke="#5a1ae2" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M3 30 L44 8.5 A22 22 0 0 1 44 51.5 Z" fill="url(#pinFill)" stroke="#2D0170" stroke-width="3" stroke-linejoin="round"/>
             <!-- brillo superior -->
             <path d="M10 27.5 L43 12 A18 18 0 0 1 59 24 Q40 22 10 27.5 Z" fill="url(#pinShine)"/>
             <!-- remache -->
-            <circle cx="46" cy="30" r="10" fill="#fff" stroke="#fff3d9" stroke-width="2"/>
-            <path d="M46 23.2l1.9 4.3 4.6.4-3.5 3 1.1 4.5-4.1-2.4-4.1 2.4 1.1-4.5-3.5-3 4.6-.4z" fill="#f3bd62" stroke="#d9953b" stroke-width=".8" stroke-linejoin="round"/>
+            <circle cx="46" cy="30" r="10" fill="#fff" stroke="#F6E7C8" stroke-width="2"/>
+            <path d="M46 23.2l1.9 4.3 4.6.4-3.5 3 1.1 4.5-4.1-2.4-4.1 2.4 1.1-4.5-3.5-3 4.6-.4z" fill="#D4A04C" stroke="#A8762E" stroke-width=".8" stroke-linejoin="round"/>
           </svg>
         </div>
         <canvas id="wheel" width="1000" height="1000" aria-label="Ruleta de participantes"></canvas>
@@ -112,6 +111,6 @@
 </div>
 
 <script src="data/prizes.js"></script>
-<script src="app.js"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>
